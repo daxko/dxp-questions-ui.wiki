@@ -53,7 +53,16 @@ npm run release
 git push --follow-tags origin master
 ```
 
+If you wish to prerelease a package use the `npm run prerelease` command instead.
+
 This will kick off a Travis CI build that will deploy to AWS S3, npm and Github Releases.
 
 ## Build configuration
 
+Travis CI is configured to
+- Run tests with `npm run test`
+- Build with `npm run prod`
+- Build PR commits
+- Build anytime a commit to `master` branch is made
+- Deploy to npm, Github Releases, and AWS S3 when the master branch is tagged
+- Credentials are stored in Travis CI as environment variables
