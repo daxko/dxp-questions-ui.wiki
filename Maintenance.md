@@ -53,7 +53,13 @@ npm run release
 git push --follow-tags origin master
 ```
 
-If you wish to prerelease a package use the `npm run prerelease` command instead.
+If you wish to prerelease a package run the following commands instead.
+```bash
+git checkout master
+git pull
+npm run prerelease
+git push --follow-tags origin master
+```
 
 This will kick off a Travis CI build that will deploy to AWS S3, npm and Github Releases.
 
